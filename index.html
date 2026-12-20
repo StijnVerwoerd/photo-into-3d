@@ -4,31 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Baitcasting Reel · Photo into 3D</title>
-  <meta name="description" content="Explore a green and gold baitcasting reel reconstructed from five photographs. Rotate the model, zoom in, or download the GLB.">
-  <meta property="og:image" content="https://stijnverwoerd.github.io/photo-into-3d/preview.jpg">
+  <meta name="description" content="Explore the silver and blue baitcasting reel in interactive 3D or spin the real turntable photographs from above and below.">
+  <meta property="og:image" content="https://stijnverwoerd.github.io/photo-into-3d/preview.jpg?v=2">
   <meta property="og:title" content="Baitcasting Reel · Photo into 3D">
-  <link rel="icon" href="cube.svg">
-  <link rel="stylesheet" href="viewer.css">
+  <link rel="icon" href="cube.svg?v=2">
+  <link rel="stylesheet" href="viewer.css?v=2">
 </head>
 <body>
   <main>
-    <div id="stage" role="region" aria-label="Interactive 3D view of the green and gold baitcasting reel"></div>
+    <div id="stage" role="region" aria-label="Interactive 3D view of the silver and blue baitcasting reel"></div>
+    <div id="photos" role="region" aria-label="Interactive turntable photographs" hidden>
+      <div id="picture"></div>
+      <span id="photo-status" role="status" hidden></span>
+    </div>
     <div id="status" role="status"><span></span>Loading model</div>
     <header>
-      <div class="brand"><img src="cube.svg" alt="" width="34" height="34"><b>Photo into 3D</b></div>
+      <div class="brand"><img src="cube.svg?v=2" alt="" width="34" height="34"><b>Photo into 3D</b></div>
       <h1>Baitcasting Reel</h1>
+      <nav aria-label="Viewing mode">
+        <button data-view="model" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>3D model</button>
+        <button data-view="top" aria-pressed="false" title="Upright turntable photos">360° Top</button>
+        <button data-view="base" aria-pressed="false" title="Inverted turntable photos">360° Base</button>
+      </nav>
       <button id="info" aria-label="Model information" aria-expanded="false" aria-controls="details" title="Model information">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg>
       </button>
-      <a id="download" class="download" href="baitcasting-reel.glb" download aria-label="Download GLB">
+      <a id="download" class="download" href="baitcasting-reel.glb?v=2" download="baitcasting-reel.glb" aria-label="Download GLB">
         <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></svg>
         <span>Download GLB</span>
       </a>
       <aside id="details" hidden>
         <h2>Baitcasting Reel</h2>
-        <p>Reconstructed from five photographs. Dimensions and hidden surfaces are estimated.</p>
+        <p>Silver and blue 8.1 reel. The 3D model is fitted to turntable photographs. Scale and hidden details are estimated.</p>
         <dl><dt>File format</dt><dd>GLB · glTF 2.0</dd><dt>Triangles</dt><dd id="faces">—</dd></dl>
-        <p>Drag to orbit, right-drag to pan, and scroll to zoom. On touchscreens, use two fingers to pan and pinch to zoom.</p>
+        <p>Choose Top or Base to spin the 36 photographs in each pass. Drag to rotate, right-drag to pan, and scroll to zoom. On touchscreens, use two fingers to pan and pinch to zoom.</p>
       </aside>
     </header>
     <footer>
@@ -45,9 +54,9 @@
         <button id="home" title="Reset view (R)" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M3.3 10a8.6 8.6 0 1 1 1.8 7M3.3 4v6h6"/></svg></button>
         <button id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
       </div>
-      <div class="hint"><span>Drag to rotate</span><em>·</em><span id="zoomTip">Scroll to zoom</span></div>
+      <div class="hint"><span id="dragTip">Drag to rotate</span><em>·</em><span id="zoomTip">Scroll to zoom</span></div>
     </footer>
   </main>
-  <script type="module" src="viewer.js"></script>
+  <script type="module" src="viewer.js?v=2"></script>
 </body>
 </html>
